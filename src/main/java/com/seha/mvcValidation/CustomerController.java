@@ -35,6 +35,7 @@ public class CustomerController {
     ) {
 
         System.out.println("lastName: *" + aCustomer.getLastName() + "*");
+        System.out.println("freePasses: *" + aCustomer.getFreePasses() + "*");
 
         if (bindingResult.hasErrors()) {
             return "customer-form";

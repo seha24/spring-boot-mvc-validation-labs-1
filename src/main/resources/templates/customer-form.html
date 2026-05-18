@@ -33,6 +33,15 @@
             </span>
 
     <br><br>
+            Free pass: <input type="text" th:field="*{freePasses}" />
+
+            <!-- add the error message, if present -->
+            <span th:if="${#fields.hasErrors('freePasses')}"
+                  th:errors="*{freePasses}"
+                  class="error">
+            </span>
+
+    <br><br>
             <input type="submit" value="submit">
 
         </form>
