@@ -10,9 +10,12 @@ public class Customer {
     @NotNull(message = "is required")
     private String lastName;
 
+
+    @NotNull(message = "is required")
     @Max(value = 10, message = "value must be equal or less to 10")
     @Min(value = 0, message = "value must be equal or greater to 0")
-    private int freePasses;
+    private Integer freePasses;
+
 
     @Pattern(regexp = "^[a-zA-Z0-9]{5}", message = "only 5 chars and/or digits")
     private String postalCode;
@@ -21,7 +24,7 @@ public class Customer {
     public Customer() {
     }
 
-    public Customer(String firstName, String lastName, int freePasses, String postalCode) {
+    public Customer(String firstName, String lastName, Integer freePasses, String postalCode) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.freePasses = freePasses;
@@ -45,11 +48,11 @@ public class Customer {
     }
 
 
-    public int getFreePasses() {
+    public Integer getFreePasses() {
         return freePasses;
     }
 
-    public void setFreePasses(int freePass) {
+    public void setFreePasses(Integer freePass) {
         this.freePasses = freePass;
     }
 
