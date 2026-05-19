@@ -1,5 +1,6 @@
 package com.seha.mvcValidation;
 
+import com.seha.mvcValidation.validation.CourseCode;
 import jakarta.validation.constraints.*;
 
 public class Customer {
@@ -20,15 +21,21 @@ public class Customer {
     @Pattern(regexp = "^[a-zA-Z0-9]{5}", message = "only 5 chars and/or digits")
     private String postalCode;
 
+    //@CourseCode/*(value = "JavaCourse-", message = "course name must start with JavaCourse-")*/
+    @CourseCode(value = "JavaCourse-", message = "course name must start with JavaCourse-")
+    private String courseName;
+
 
     public Customer() {
     }
 
-    public Customer(String firstName, String lastName, Integer freePasses, String postalCode) {
+
+    public Customer(String firstName, String lastName, Integer freePasses, String postalCode, String courseName) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.freePasses = freePasses;
         this.postalCode = postalCode;
+        this.courseName = courseName;
     }
 
     public String getFirstName() {
@@ -64,6 +71,14 @@ public class Customer {
         this.postalCode = postalCode;
     }
 
+    public String getCourseName() {
+        return courseName;
+    }
+
+    public void setCourseName(String courseName) {
+        this.courseName = courseName;
+    }
+
     @Override
     public String toString() {
         return "Customer{" +
@@ -71,6 +86,7 @@ public class Customer {
                 ", lastName='" + lastName + '\'' +
                 ", freePasses=" + freePasses +
                 ", postalCode='" + postalCode + '\'' +
+                ", courseName='" + courseName + '\'' +
                 '}';
     }
 }
